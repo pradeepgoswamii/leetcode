@@ -1,23 +1,25 @@
 class Solution {
 public:
     string frequencySort(string s) {
-        int frequency[256] = {};
+        vector<int> frequency(256, 0);
 
-        for (char ch : s) {
-            frequency[(unsigned char)ch]++;
+        for (unsigned char ch : s) {
+            frequency[ch]++;
+        }
+
+        // bucket[f] holds characters that appear f times
+        vector<string> bucket(s.size() + 1);
+
+        for (int ch = 0; ch < 256; ch++) {
+            int count = frequency[ch];
+            if (count > 0) {
+                bucket[count].append(count, static_cast<char>(ch));
+            }
         }
 
         string result;
-        int length = s.size();
-
-        for (int count = length; count > 0; count--) {
-            for (int ch = 0; ch < 256; ch++) {
-                if (frequency[ch] == count) {
-                    for (int i = 0; i < count; i++) {
-                        result += char(ch);
-                    }
-                }
-            }
+        for (int count = static_cast<int>(s.size()); count > 0; count--) {
+            result += bucket[count];
         }
 
         return result;
